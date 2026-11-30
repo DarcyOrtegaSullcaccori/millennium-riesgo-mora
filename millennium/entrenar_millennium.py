@@ -3,7 +3,9 @@ import argparse
 import json
 from math import ceil
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
@@ -227,6 +229,7 @@ def escribir_reporte(ruta, metricas, elegido, columnas, ent, val, historico, pre
         "El cupo se redondea hacia arriba al 20 % de las filas y los empates se ordenan por contrato y fecha de corte.",
         "", "## Predicciones y alertas", "",
         f"El modelo seleccionado se reajustó sobre {len(historico)} observaciones cuyas etiquetas habían madurado al corte de predicción.",
+        "`modelo_mora.joblib` guarda el modelo ajustado, su preprocesamiento y las variables de entrada en orden.",
         f"Se generaron {len(predicciones)} predicciones y {len(alertas)} alertas para revisión humana.",
         ("Los contratos y fechas se cruzaron con la tabla `evaluacion` indicada." if evaluacion else
          "El CSV usa las filas de predicción del Excel. La coincidencia con `evaluacion` queda por confirmar."),
@@ -265,6 +268,18 @@ def entrenar(dataset=SALIDA / "dataset_modelo.csv", evaluacion=None, salida=SALI
     alertas = generar_alertas(modelo, campos, pred, puntajes)
     predicciones = puntajes.rename(columns={"id_contrato": identificador})
     salida.mkdir(parents=True, exist_ok=True)
+
+    ruta_modelo = salida / "modelo_mora.joblib"
+    with TemporaryDirectory(prefix=".modelo-", dir=salida) as temporal:
+        modelo_temporal = Path(temporal) / ruta_modelo.name
+        joblib.dump({
+            "pipeline": modelo,
+            "variables": campos,
+            "nombre_modelo": elegido,
+            "fecha_corte": pred.fecha_corte.min().date().isoformat(),
+        }, modelo_temporal)
+        modelo_temporal.replace(ruta_modelo)
+
     predicciones.to_csv(salida / "predicciones.csv", index=False, float_format="%.10f", date_format="%Y-%m-%d")
     (salida / "alertas.json").write_text(
         json.dumps(alertas, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8"
@@ -272,6 +287,7 @@ def entrenar(dataset=SALIDA / "dataset_modelo.csv", evaluacion=None, salida=SALI
     escribir_reporte(salida / "reporte_modelo.md", metricas, elegido, campos, ent, val, historico,
                      predicciones, alertas, evaluacion)
     print(f"{len(predicciones)} predicciones, {len(alertas)} alertas, modelo {NOMBRES_MODELO[elegido]}.")
+    print(f"Modelo guardado en {ruta_modelo}")
 
 
 def main(argv=None):
