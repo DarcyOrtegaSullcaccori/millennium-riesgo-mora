@@ -11,7 +11,7 @@ Proyecto del reto Fintech de HACK[CIS] para estimar, por contrato y fecha de cor
 | `millennium/` | Cruce de datos, análisis exploratorio y entrenamiento. |
 | `docs/` | [Arquitectura e instrucciones de la API](docs/ARQUITECTURA.md). |
 | `datos/` | Excel y tablas de la empresa, junto con el caché GPS comprimido. Se guarda localmente. |
-| `salida/` | Dataset armonizado, análisis, predicciones y alertas generadas. Se guarda localmente. |
+| `salida/` | Dataset armonizado, análisis, modelo entrenado, predicciones y alertas. Se guarda localmente. |
 | `requirements.txt` | Dependencias del flujo completo. `requirements-backend.txt` instala las de la API. |
 
 Ejecuta los módulos de `millennium/` con `python -m` desde la raíz del proyecto.
@@ -48,7 +48,7 @@ Si tienes la tabla oficial `evaluacion`, guárdala en `datos/` y pásala al scri
 .\.venv-win\Scripts\python.exe -m millennium.cruce_millennium --completo --evaluacion .\datos\evaluacion.csv
 ```
 
-El flujo genera `salida/predicciones.csv`, `salida/alertas.json` y los reportes de análisis y validación.
+El flujo genera `salida/predicciones.csv`, `salida/alertas.json` y los reportes de análisis y validación. El entrenamiento guarda el modelo y su preprocesamiento en `salida/modelo_mora.joblib`, que queda fuera de Git.
 
 Para ejecutar cada etapa por separado, usa estos comandos en orden.
 
@@ -60,7 +60,7 @@ Para ejecutar cada etapa por separado, usa estos comandos en orden.
 
 ## Consultar la API local
 
-Con ambos archivos de salida generados, levanta el backend desde PowerShell.
+La API local lee `salida/predicciones.csv` y `salida/alertas.json`. Con ambos archivos generados, levanta el backend desde PowerShell.
 
 ```powershell
 .\.venv-win\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
