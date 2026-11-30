@@ -1,0 +1,43 @@
+# Datos privados y resultados del reto
+datos/
+data/
+cache_gps/
+salida/
+*.[cC][sS][vV]
+*.[tT][sS][vV]
+*.[xX][lL][sS]*
+*.parquet
+*.feather
+*.jsonl
+*.json.gz
+*.zip
+*.7z
+*.tar
+*.tar.gz
+alertas.json
+eda_cobertura.png
+eda_millennium.md
+reporte_modelo.md
+reporte_validacion.md
+
+# Credenciales
+.env
+.env.*
+*.key
+*.pem
+secrets/
+credenciales/
+credentials.json
+secrets.json
+cruce_data.py
+
+# Entorno y cachés de desarrollo
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+Thumbs.db
+.DS_Store
