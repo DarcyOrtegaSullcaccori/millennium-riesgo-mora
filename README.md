@@ -7,7 +7,7 @@ Proyecto del reto Fintech de HACK[CIS] para estimar, por contrato y fecha de cor
 | Ruta | Contenido |
 |---|---|
 | `backend/` | API FastAPI de predicciones y alertas. |
-| `frontend/` | Carpeta reservada para la interfaz de cobranzas. |
+| `frontend/` | Interfaz de cobranzas con el agente de motivos y acciones (React + Vite). Ver [frontend/README.md](frontend/README.md). |
 | `millennium/` | Cruce de datos, análisis exploratorio y entrenamiento. |
 | `docs/` | [Arquitectura e instrucciones de la API](docs/ARQUITECTURA.md). |
 | `datos/` | Excel y tablas de la empresa, junto con el caché GPS comprimido. Se guarda localmente. |

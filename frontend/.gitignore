@@ -1,0 +1,15 @@
+/node_modules/
+/dist/
+*.local
+
+# Datos del reto: confidenciales (Ley 29733). Nunca al repo.
+/data/
+/public/data/
+*.xlsx
+*.xls
+*.json.gz
+/cache_gps/
+/salida/
+.env
+.env.*
+*.tsbuildinfo
